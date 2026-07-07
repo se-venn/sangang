@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developed by mochgilangelangperkasa</title>
+    <style>
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+      }
+      .paperwork-container {
+        width: 275mm;
+        background-color: #eaeaea;
+        border: 1px solid #ccc;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      /* Header Style */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      .title-section {
+        text-align: center;
+        flex-grow: 1;
+        margin-right: 100px;
+      }
+      .title-section h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: normal;
+        color: #333;
+      }
+      .title-section h1 {
+        margin: 2px 0 0 0;
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      /* Top Grid Details */
+      .profile-grid {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      /* Interactive Photo Box */
+      .photo-box {
+        width: 280px;
+        height: 250px;
+        border: 2px solid #333;
+        background-color: #222;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+      }
+      .photo-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+      }
+      .photo-placeholder {
+        color: #aaa;
+        font-size: 13px;
+        text-align: center;
+        padding: 10px;
+        font-weight: bold;
+      }
+      .photo-box:hover .photo-placeholder {
+        color: #fff;
+      }
+      #file-input {
+        display: none;
+      }
+
+      .info-tables {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid #333;
+      }
+      td {
+        padding: 2px 5px;
+        background-color: #fff;
+        height: 28px;
+        vertical-align: middle;
+      }
+      .label-cell {
+        width: 120px;
+        background-color: #f5f5f5;
+        text-align: right;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        padding-right: 15px;
+        user-select: none;
+      }
+
+      /* Form Inputs style */
+      input[type="text"] {
+        width: 100%;
+        height: 100%;
+        border: none;
+        outline: none;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        padding: 0 5px;
+        box-sizing: border-box;
+        font-weight: bold;
+        background: transparent;
+      }
+
+      /* Criteria Section */
+      .criteria-container {
+        display: flex;
+        border: 2px solid #333;
+        margin-bottom: 15px;
+        background-color: #fff;
+      }
+      .criteria-title {
+        width: 120px;
+        background-color: #f5f5f5;
+        border-right: 1px solid #333;
+        padding: 10px;
+        font-size: 13px;
+        font-weight: bold;
+        user-select: none;
+      }
+      .criteria-title span {
+        display: block;
+        font-weight: normal;
+        font-size: 11px;
+        margin-top: 5px;
+      }
+      .criteria-list {
+        flex-grow: 1;
+      }
+      .criteria-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #333;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-weight: bold;
+        user-select: none;
+      }
+      .criteria-item:last-child {
+        border-bottom: none;
+      }
+
+      /* Interactive Checkbox Box */
+      .checkbox-box {
+        width: 60px;
+        height: 20px;
+        border-left: 1px solid #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #fff;
+        cursor: pointer;
+      }
+      .checkbox-tick {
+        width: 14px;
+        height: 14px;
+        border: 2px solid #333;
+        background-color: #fff;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .checkbox-box.checked .checkbox-tick::after {
+        content: "✓";
+        position: absolute;
+        top: -4px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #000;
+      }
+
+      /* Footer Section */
+      .footer-bar {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr 1.5fr 1fr;
+        border: 2px solid #333;
+        background-color: #f5f5f5;
+        font-size: 12px;
+      }
+      .footer-cell {
+        display: flex;
+        align-items: center;
+        border-right: 1px solid #333;
+      }
+      .footer-cell:last-child {
+        border-right: none;
+      }
+      .footer-label {
+        padding: 8px 10px;
+        font-weight: bold;
+        border-right: 1px solid #ccc;
+        background-color: #e8e8e8;
+        min-width: 50px;
+        user-select: none;
+      }
+      .footer-value {
+        background-color: #fff;
+        flex-grow: 1;
+        height: 100%;
+        display: flex; /* Ditambahkan agar bisa di-center */
+        align-items: center; /* Menyejajarkan input secara vertikal ke tengah */
+      }
+      .footer-value input {
+        width: 100%;
+        height: 100%; /* Mengubah dari 30px ke 100% agar memenuhi kotak putih */
+        border: none;
+        outline: none;
+        padding: 0 5px;
+        box-sizing: border-box;
+      }
+      .copyright-notice {
+        margin-top: 10px;
+        font-size: 10px;
+        color: #777;
+        text-align: center;
+        font-style: italic;
+        letter-spacing: 0.5px;
+      }
+
+      /* --- STYLE KHUSUS UNTUK TOMBOL EXPORT --- */
+      .button-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 25px;
+        width: 100%;
+      }
+      #btn-export {
+        background-color: #238a19;
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        font-size: 14px;
+        font-weight: bold;
+        border-radius: 4px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+        transition:
+          background-color 0.2s,
+          transform 0.1s;
+      }
+      #btn-export:hover {
+        background-color: #1e7315;
+      }
+      #btn-export:active {
+        transform: scale(0.98);
+      }
+
+      /* Print Optimization */
+      @media print {
+        body {
+          background-color: #fff;
+          padding: 0;
+        }
+        .paperwork-container {
+          border: none;
+          background-color: #fff;
+          width: 100%;
+        }
+        .photo-placeholder {
+          display: none;
+        }
+        .button-wrapper {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="paperwork-container">
+      <div class="header">
+        <div>
+          <img
+            src="sangang-logo.png"
+            alt="SanGang Logo"
+            style="height: 110px; margin-right: 150px"
+          />
+        </div>
+        <div class="title-section">
+          <h3 style="color: #238a19">SanGang</h3>
+          <h1>PERSON OF INTEREST</h1>
+        </div>
+        <div>
+          <img
+            src="OSS.png"
+            alt="OSS Logo"
+            style="height: 110px; margin-right: -5px"
+          />
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="photo-box" onclick="triggerFileInput()">
+          <div class="photo-placeholder" id="placeholder-text">
+            KLIK DI SINI UNTUK UPLOAD FOTO
+          </div>
+          <img id="output-image" alt="Suspect Photo" />
+          <input
+            type="file"
+            id="file-input"
+            accept="image/*"
+            onchange="loadPhoto(event)"
+          />
+        </div>
+
+        <div class="info-tables">
+          <table>
+            <tr>
+              <td class="label-cell">NAME:</td>
+              <td><input type="text" /></td>
+            </tr>
+            <tr>
+              <td class="label-cell">ALIASES:</td>
+              <td><input type="text" /></td>
+            </tr>
+            <tr>
+              <td class="label-cell">AGE:</td>
+              <td><input type="text" /></td>
+            </tr>
+            <tr>
+              <td class="label-cell">ADDR.:</td>
+              <td><input type="text" /></td>
+            </tr>
+            <tr>
+              <td class="label-cell">PH #:</td>
+              <td><input type="text" /></td>
+            </tr>
+          </table>
+
+          <table>
+            <tr>
+              <td class="label-cell">GANG:</td>
+              <td><input type="text" /></td>
+            </tr>
+            <tr>
+              <td class="label-cell">SET:</td>
+              <td><input type="text" /></td>
+            </tr>
+            <tr>
+              <td class="label-cell">RISK:</td>
+              <td><input type="text" /></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="criteria-container">
+        <div class="criteria-title">
+          CRITERIA:
+          <span>(at least 2)</span>
+        </div>
+        <div class="criteria-list">
+          <div class="criteria-item">
+            PERSON HAS ADMITTED TO BEING A GANG MEMBER (SELF ADMISSION)
+            <div class="checkbox-box" onclick="toggleCheck(this)">
+              <div class="checkbox-tick"></div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            PERSON HAS BEEN ARRESTED WITH KNOWN GANG MEMBERS FOR A SERIOUS OR
+            VIOLENT FELONY
+            <div class="checkbox-box" onclick="toggleCheck(this)">
+              <div class="checkbox-tick"></div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            PERSON HAS BEEN IDENTIFIED BY A CREDIBLE INFORMANT (REGISTERED
+            CONFIDENTIAL INFORMANT)
+            <div class="checkbox-box" onclick="toggleCheck(this)">
+              <div class="checkbox-tick"></div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            PERSON HAS BEEN DOCUMENTED DISPLAYING GANG SYMBOLS AND/OR HAND SIGNS
+            <div class="checkbox-box" onclick="toggleCheck(this)">
+              <div class="checkbox-tick"></div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            PERSON HAS BEEN DOCUMENTED HAVING GANG TATTOOS
+            <div class="checkbox-box" onclick="toggleCheck(this)">
+              <div class="checkbox-tick"></div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            PERSON HAS BEEN DOCUMENTED AFFILIATING WITH KNOWN, DOCUMENTED GANG
+            MEMBERS
+            <div class="checkbox-box" onclick="toggleCheck(this)">
+              <div class="checkbox-tick"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <div class="footer-cell">
+          <div class="footer-label">DEPT:</div>
+          <div class="footer-value">
+            <input type="text" />
+          </div>
+        </div>
+        <div class="footer-cell">
+          <div class="footer-label">UNIT:</div>
+          <div class="footer-value">
+            <input type="text" />
+          </div>
+        </div>
+        <div class="footer-cell">
+          <div class="footer-label">DPTY:</div>
+          <div class="footer-value">
+            <input type="text" />
+          </div>
+        </div>
+        <div class="footer-cell">
+          <div class="footer-label">DATE:</div>
+          <div class="footer-value">
+            <input type="date" />
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright-notice">
+        © 2026 SanGang POI System. Designed & Developed by lang17 All Rights
+        Reserved. Unauthorized duplication is strictly prohibited.
+      </div>
+
+      <!-- Tombol Wrapper Rata Tengah -->
+      <div class="button-wrapper">
+        <button id="btn-export">💾 EXPORT KE JPG</button>
+      </div>
+    </div>
+
+    <!-- Script Utama & Library Pengeksport Gambar -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+      // Fungsi pendukung untuk interaksi form kustom
+      function triggerFileInput() {
+        document.getElementById("file-input").click();
+      }
+
+      function loadPhoto(event) {
+        const output = document.getElementById("output-image");
+        const placeholder = document.getElementById("placeholder-text");
+        const file = event.target.files[0];
+
+        if (file) {
+          const reader = new FileReader();
+
+          reader.onload = function (e) {
+            output.src = e.target.result; // Mengubah foto menjadi string Base64 aman
+            output.style.display = "block";
+            placeholder.style.display = "none";
+          };
+
+          reader.readAsDataURL(file);
+        }
+      }
+
+      function toggleCheck(element) {
+        element.classList.toggle("checked");
+      }
+
+      // Script Logika Utama Tombol Export
+      document
+        .getElementById("btn-export")
+        .addEventListener("click", function () {
+          const report = document.querySelector(".paperwork-container");
+          if (!report) return alert("Elemen laporan tidak ditemukan!");
+
+          const inputs = report.querySelectorAll("input");
+          const tempReplacements = [];
+          const exportBtn = this;
+
+          // 1. Sembunyikan tombol saat proses render gambar
+          exportBtn.style.display = "none";
+
+          // 2. Kloning input text ke elemen teks statis (agar text ketikan ikut tersimpan di JPG)
+          inputs.forEach((el) => {
+            if (el.type === "file") return;
+
+            const replacement = document.createElement("div");
+            let val = el.value || el.placeholder || "";
+
+            replacement.innerText = val;
+            const style = window.getComputedStyle(el);
+
+            replacement.style.fontFamily = style.fontFamily;
+            replacement.style.fontSize = style.fontSize;
+            replacement.style.fontWeight = style.fontWeight;
+            replacement.style.color = "#000";
+            replacement.style.padding = "0 5px";
+            replacement.style.lineHeight = style.lineHeight;
+            replacement.style.display = "inline-block";
+            replacement.style.width = "100%";
+            replacement.style.boxSizing = "border-box";
+
+            el.style.display = "none";
+            el.parentNode.insertBefore(replacement, el);
+
+            tempReplacements.push({ original: el, temp: replacement });
+          });
+
+          // 3. Eksekusi screenshot menggunakan HTML2Canvas
+          html2canvas(report, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#f0f0f0",
+            logging: false,
+            width: report.offsetWidth,
+            height: report.offsetHeight,
+          })
+            .then((canvas) => {
+              const image = canvas.toDataURL("image/jpeg", 1.0);
+              const link = document.createElement("a");
+              link.download = `LSSD-POI-${Date.now()}.jpg`;
+              link.href = image;
+              link.click();
+
+              // 4. Kembalikan struktur input HTML seperti semula setelah export selesai
+              tempReplacements.forEach((item) => {
+                item.original.style.display = "";
+                item.temp.remove();
+              });
+              exportBtn.style.display = "inline-flex";
+            })
+            .catch((err) => {
+              console.error(err);
+              alert("Gagal mengexport gambar!");
+              tempReplacements.forEach((item) => {
+                item.original.style.display = "";
+                item.temp.remove();
+              });
+              exportBtn.style.display = "inline-flex";
+            });
+        });
+    </script>
+  </body>
+</html>
